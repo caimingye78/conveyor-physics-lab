@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>传送带物理实验室</title>
+<style>
+:root{color-scheme:light;--ink:#132d34;--muted:#516b70;--paper:#f6f7f2;--line:#dce5e0;--white:#fff;--teal:#007b70;--amber:#a85811;--violet:#7752b7;--rose:#c13354;--blue:#2862a7;--navy:#112e35}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #167fbc;outline-offset:3px}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 12px;font-weight:650}button:hover{border-color:#82aba5}button[aria-pressed=true],button[aria-selected=true]{background:#dff3ec;border-color:#a3d5c7;color:#07594f}a{color:inherit}h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.25;letter-spacing:-.03em}h3{font-size:16px;line-height:1.35}small,.muted{color:var(--muted)}.math{font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}.wrap{max-width:1412px;margin:auto;padding:0 26px}.top{background:var(--navy);color:#f4f8ec;border-bottom:1px solid #29444a}.top .wrap{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:720;white-space:nowrap}.brandmark{width:29px;height:22px;display:inline-grid;place-items:center;border:1px solid #a9dfc5;border-radius:12px;color:#a9dfc5;font:700 17px/1 monospace}.top nav{display:flex;gap:20px}.top a{font-size:13px;text-decoration:none;color:#deebe1}.top a:hover{text-decoration:underline}
+.hero{padding:26px 0 19px;display:flex;align-items:end;justify-content:space-between;gap:20px}.hero h1{font-size:clamp(34px,4.1vw,67px);line-height:1.04;letter-spacing:-.075em;font-weight:800}.hero p{margin-top:10px;color:var(--muted);font-size:clamp(13px,1.4vw,16px)}.formula-banner{flex:none;background:#e6eee6;border:1px solid #d5e3db;border-radius:12px;padding:10px 15px;color:#1c5b54}.formula-banner span{display:block;color:#44645d;font-size:12px}.formula-banner b{font-size:19px}
+.case-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-bottom:12px}.case-list button{text-align:left;padding:9px 10px;line-height:1.35;min-width:0}.case-list button span{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-bottom:3px}.case-list button strong{font-size:clamp(11px,1.06vw,15px)}.case-question{min-height:32px;margin-bottom:9px;color:#38585a;font-size:13px}.lab{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:12px;align-items:start}.panel{border:1px solid var(--line);background:var(--white);border-radius:16px;min-width:0}.panel-head{padding:13px 14px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.panel-head h2{font-size:19px}.toolbar,.playtools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.toolbar button{font-size:12px;padding:4px 8px}.scene{display:block;width:100%;height:clamp(235px,22vw,316px);background:#eaf3ef}.statebar{padding:7px 12px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #e9efea;font-size:12px}.statebar b{color:#075c54}.statebar .math{color:#44635f}.transport{padding:9px 12px 7px}.playtools button{padding:5px 9px;font-size:12px}.playtools button.primary{background:#086d64;color:#fff;border-color:#086d64;min-width:71px}.playtools select{border:1px solid var(--line);border-radius:8px;background:white;padding:4px;color:var(--ink);font-size:12px}.playtools output{margin-left:auto;font-size:12px;font-weight:750}.timeline{width:100%;accent-color:var(--teal);margin:8px 0 2px;display:block;touch-action:pan-y}.events{display:flex;gap:5px;flex-wrap:wrap;min-height:24px;margin:5px 0 1px}.event{font-size:10px;padding:2px 6px;border-radius:6px}.event[data-type=sync]{border-color:#a3d5c7;color:#0b6257}.event[data-type=end]{border-color:#eac5b7;color:#8d4f32}.live{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e9efea}.metric{min-width:0;padding:7px 10px;border-right:1px solid #e9efea}.metric:last-child{border-right:0}.metric span,.metric output{display:block}.metric span{color:var(--muted);font-size:10px}.metric output{font:700 13px/1.5 "SFMono-Regular",Consolas,monospace;white-space:nowrap;color:#185651}
+.tabs{display:flex;gap:4px;padding:0 11px 6px;flex-wrap:wrap}.tabs button{font-size:11px;padding:4px 7px;border-radius:7px}.chart-list{padding:0 10px 5px}.chart-item{border-top:1px solid #e9efea;padding:6px 1px 0}.chart-item h3{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12px;margin:0 4px 2px}.chart-item h3 small{font-size:10px;font-weight:500}.chart-item canvas{display:block;width:100%;height:112px;cursor:crosshair;touch-action:pan-y}.chart-item p{font-size:11px;line-height:1.4;color:#4a6767;margin:0 4px 5px}.legend{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10.5px;margin:0 4px;min-height:16px}.legend b{font-weight:620}.legend i{display:inline-block;width:10px;margin-right:4px;vertical-align:middle;border-top:2px solid}.footerline{padding:0 12px 8px;font-size:10.5px;color:var(--muted)}.params{margin-top:12px;grid-column:1/-1}.params summary{padding:10px 14px;cursor:pointer;font-weight:680;font-size:14px}.param-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:4px 14px 12px}.param label{display:flex;justify-content:space-between;gap:5px;font-size:12px}.param input[type=range]{width:100%;margin:4px 0;accent-color:var(--teal)}.param output{font-weight:720;white-space:nowrap}.param.check{display:flex;align-items:center;gap:4px}.param.check input{accent-color:var(--teal)}.param-actions{padding:0 14px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.param-actions button,.param-actions p{font-size:12px}
+.section{margin-top:26px;scroll-margin-top:12px}.section h2{margin-bottom:10px}.method{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.card{padding:13px 14px;border:1px solid var(--line);background:white;border-radius:13px}.card p{font-size:13px;color:#38585a;margin-top:6px}.card .formula{display:block;background:#eef5f1;padding:5px 8px;border-radius:6px;font-size:12px;color:#075951;margin-top:6px;overflow-wrap:anywhere}.theory{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.theory table{width:100%;border-collapse:collapse;font-size:12px;margin-top:7px}.theory th,.theory td{text-align:left;border-top:1px solid var(--line);padding:5px 5px;vertical-align:top}.scroller{overflow:auto}.practice{display:grid;grid-template-columns:1fr 1fr;gap:9px}.practice details{border-top:1px solid var(--line);margin-top:7px;padding-top:6px}.practice summary{cursor:pointer;font-size:13px;color:#075c54;font-weight:690}.quiz{padding:12px 14px;margin-top:9px}.quiz button{margin:6px 5px 0 0;font-size:12px}.quiz output{display:block;margin-top:6px;font-size:13px;font-weight:650}.preview-warning{margin:9px 0;padding:10px 12px;border:1px solid #ecc88a;border-radius:9px;background:#fff7dd;color:#633d13}.foot{padding:18px 0 24px;color:var(--muted);font-size:12px}
+@media(max-width:920px){.wrap{padding:0 15px}.case-list{grid-template-columns:repeat(4,minmax(0,1fr))}.method{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.wrap{padding:0 10px}.top .wrap{min-height:45px}.top nav{gap:8px}.top a{font-size:10px}.brand{font-size:12px}.hero{padding:15px 0 12px}.hero h1{font-size:clamp(29px,8vw,48px)}.hero p{font-size:12px;margin-top:5px}.formula-banner{display:none}.case-list{display:flex;overflow:auto;scrollbar-width:thin;margin-bottom:7px;gap:5px;padding-bottom:3px}.case-list button{white-space:nowrap;flex:none;padding:5px 8px}.case-question{font-size:11px;min-height:0;margin-bottom:6px}.lab{grid-template-columns:1fr;gap:8px}.scene{height:205px}.panel-head{padding:8px 9px 6px}.panel-head h2{font-size:15px}.chart-item canvas{height:105px}.params{margin-top:0}.param-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theory,.practice{grid-template-columns:1fr}.section{margin-top:20px}.statebar{gap:4px}.transport{padding:6px 8px}.playtools button,.playtools select{min-height:40px}.playtools button.primary{min-width:82px}.timeline{min-height:28px}.event{font-size:9px}.metric{padding:5px 7px}.metric output{font-size:11px}}
+@media print{.top,.transport,.tabs,.params,.toolbar,.quiz{display:none}.lab,.method,.theory,.practice{display:block}.panel,.card{break-inside:avoid}.card{margin-bottom:6px}.section{margin:12px 0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><span class="brandmark" aria-hidden="true">⇥</span>高中物理实验室</div><nav aria-label="课件导航"><a href="#lab">互动实验</a><a href="#method">通法与读图</a><a href="#practice">例题自测</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><h1>传送带物理实验室</h1><p>从相对速度判断摩擦，用一条时间轴读懂力、运动、动量与能量。</p></div><div class="formula-banner"><span>木块相对带面的速度</span><b class="math">u = v − v带</b></div></section>
+<section id="lab" aria-label="传送带互动实验">
+<noscript><p class="preview-warning">这个预览无法执行课件脚本。请在 Safari 中<a href="https://conveyor-physics-lab.finalcarrot4.chatgpt.site">打开互动课件网页版</a>。</p></noscript>
+<div class="case-list" id="cases" aria-label="七种题型"></div>
+<p class="case-question" id="question"></p>
+<div class="lab">
+<section class="panel" aria-labelledby="scene-title">
+<div class="panel-head"><h2 id="scene-title">带面与受力</h2><div class="toolbar"><button id="side" aria-pressed="false">侧视受力</button><button id="three" aria-pressed="true">三维</button><button id="rotate" aria-label="旋转三维视角">换视角</button><button id="force" aria-pressed="true">力矢量</button></div></div>
+<canvas class="scene" id="scene" role="img" aria-label="木块、传送带、带面标记和木块受力图"></canvas>
+<div class="statebar"><b id="mode"></b><span id="criteria" class="math"></span></div>
+<div class="transport"><div class="playtools"><button class="primary" id="play">▶ 播放</button><button id="reset" aria-label="时间回到起点">↺ 起点</button><button id="step" aria-label="时间前进零点零五秒">+0.05 s</button><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><output class="math" id="time"></output></div>
+<input id="timeline" class="timeline" type="range" min="0" max="1000" step="any" value="0" aria-label="时间轴">
+<div class="events" id="events" aria-label="跳到关键时刻"></div></div>
+<p class="preview-warning" id="play-error" hidden role="status"></p><div class="live" id="live"></div>
+</section>
+<section class="panel" aria-labelledby="chart-title"><div class="panel-head"><h2 id="chart-title">同步时间图像</h2><small>点图定位时刻</small></div>
+<div id="tabs" class="tabs" aria-label="图像分组"></div><div class="chart-list" id="charts"></div>
+<div class="footerline">竖线对应当前时刻。浅绿底表示木块与带面保持共速。</div></section>
+<details class="panel params" id="params"><summary>调整实验参数</summary><div id="param-grid" class="param-grid"></div><div class="param-actions"><button id="preset">恢复本题参数</button><p class="muted">改参数后回到 0 s。设 μₛ ≥ μₖ。速度的负号表示朝左，斜面右端为高端。</p></div></details>
+</div></section>
+
+<section id="method" class="section">
+<h2>四步解题法</h2>
+<div class="method">
+<article class="card"><h3>① 定对象、画受力</h3><p>只研究木块。用地面为参考系，沿带向右为正（斜带为上坡），法向指向带外。画竖直向下的重力、垂直带面的支持力、平行带面的摩擦。</p><span class="formula math">N = mg cosθ　·　ma = f − mg sinθ</span></article>
+<article class="card"><h3>② 用相对速度定摩擦</h3><p>脑中先想象自己站在带面上。木块相对带往右滑，摩擦向左。木块相对带往左滑，摩擦向右。用地面速度之差判断。</p><span class="formula math">u = v − v带　·　fₖ = −μₖN·sgn(u)</span></article>
+<article class="card"><h3>③ 找最早发生的事件</h3><p>每一段用该段的加速度求候选时刻：追到同速、触及带端并越出、带速规则改变。取最早发生的一个，带入该时刻的 x、v 重新分析。v = 0 可用来切分运动方向和路程。</p><span class="formula math">x = x起 + v起 Δt + ½a(Δt)²</span></article>
+<article class="card"><h3>④ 共速时检验静摩擦</h3><p>先假设木块随带运动，反求维持共同加速度所需的摩擦。需求在上限内便共速。超限时，看无摩擦时木块的加速度与带加速度谁更大，据此判断相对滑动趋势。</p><span class="formula math">f需 = m(a带 + g sinθ)　·　|f需| ≤ μₛN</span></article>
+</div>
+<div class="theory">
+<article class="card"><h3>用斜率、面积、交点读图</h3><div class="scroller"><table><thead><tr><th>图像</th><th>可直接读出的规律</th></tr></thead><tbody>
+<tr><td><b>x–t</b></td><td>斜率是地面速度。斜率为零且变号时，位置取极值。x = 0、L 给出带端候选时刻。</td></tr>
+<tr><td><b>v–t、u–t</b></td><td>v 曲线斜率为 a，有向面积为对地位移。v 与 v带 交于 u = 0；两线间总面积（分段取绝对值）是累计相对路程。</td></tr>
+<tr><td><b>F–t、p–t</b></td><td>合力有向面积为总冲量。摩擦力曲线的有向面积给摩擦冲量。p 曲线斜率为合力，p(t) − p(0) 等于总冲量。</td></tr>
+<tr><td><b>K–t</b></td><td>K = ½mv²。斜率为 F合·v。连续过零速时，动能先降到零再升，斜率在该点为零。</td></tr>
+<tr><td><b>Q–t</b></td><td>滑动时斜率为 μₖN·|u|；共速时变平。先求相对路程再求热，跨过 u = 0 时分段累加。</td></tr>
+</tbody></table></div></article>
+<article class="card"><h3>同一个摩擦力，三种位移</h3>
+<p><b>对木块记账。</b> 用木块的对地位移算摩擦功 W摩；用高度变化算 ΔU。重力做功 W重 = −ΔU。动能定理给 <b>ΔK = W摩 + W重</b>。</p>
+<p><b>对驱动端记账。</b> 木块对带的力是 −f，驱动装置需要为接触额外提供 +f。用带面经过的有向长度算附加驱动功 W驱。W驱 &lt; 0 表示理想驱动端吸收能量。</p>
+<p><b>对接触面记账。</b> 每一段滑动中，<span class="math">Q = μₖN·s相对</span>，<span class="math">s相对 = Σ |Δx木 − Δx带|</span>，按相对速度变号处切段。静摩擦在地面系下可以做功，贴合时生热速率为零。</p>
+<span class="formula math">W驱 = W摩 + Q = ΔK + ΔU + Q</span>
+<p>这套账只计木块接触带来的附加功。例：水平带把静止木块带到 4 m/s（m = 2 kg），驱动端输入 32 J，其中木块动能增加 16 J，另有 16 J 变成热。</p></article>
+</div>
+</section>
+<section id="practice" class="section"><h2>七题一练</h2><div class="practice" id="practice-list"></div>
+<div class="card quiz"><h3>一分钟判断</h3><p>木块与向上匀速的斜带保持共速，且静摩擦足以维持。此时哪组描述正确？</p>
+<button data-answer="a">摩擦为零，K 不变，Q 增加</button><button data-answer="b">摩擦向上，K 不变，Q 不变</button><button data-answer="c">摩擦向下，K 增加，Q 不变</button><output id="quiz-feedback" aria-live="polite"></output></div>
+</section>
+<footer class="foot">模型条件：木块视为质点，皮带平直且刚性、带速由驱动端给定，采用库仑摩擦，g = 10 m/s²。木块离带即停止模拟。带面标记的累计位移可超过带长，图中采用沿上带面展开的坐标。</footer>
+</main>
+<script>
+const G = 10;
+const EPS = 1e-8;
+const HORIZON = 10;
+const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
+const base = {m:2, L:10, x0:1, v0:0, V:4, theta:0, mk:.2, ms:.3, ramp:false, B:5, start:.8, span:.8};
+const cases = [
+  {name:'水平加速', tag:'入门', cfg:{}, question:'木块从静止放上向右运行的带面。摩擦为什么把它向右推？共速后摩擦还有吗？', task:'用图读出共速时间，并用 v–t 图的面积算出共速前木块走了多远。', answer:'木块初速为 0，带速为 4 m/s，故 f 向右，a = 2 m/s²。2 s 共速，木块走 4 m，带面标记走 8 m。之后水平面上维持共速所需静摩擦为 0。'},
+  {name:'同向减速', tag:'摩擦负功', cfg:{L:11,x0:.8,v0:6,V:2,mk:.25,ms:.35}, question:'木块和带面都向右。为什么木块反而减速？带面收到的能量去了哪里？', task:'在共速瞬间读出木块的动能变化、热量和驱动端的附加功。', answer:'u₀ = +4 m/s，f = −5 N，1.60 s 共速。ΔK = −32 J，Q = 16 J，W驱 = −16 J。负号表示理想驱动端吸收了 16 J；木块少掉的动能一半转化为热。'},
+  {name:'反向入带', tag:'零速与反向', cfg:{L:9,x0:4,v0:-3,V:3,mk:.3,ms:.4}, question:'木块先向左，带面向右。木块速度降到零时，摩擦会跟着反向吗？', task:'分别找到木块速度为零和两者共速的时刻。比较对应的动量、动能和摩擦力。', answer:'1.00 s 时 v = 0，p = K = 0，但 u = −3 m/s，所以摩擦仍向右。2.00 s 时 u 才等于零，木块随后与带同速。动能先降后升，累计热量始终不减。'},
+  {name:'短带先出界', tag:'事件比较', cfg:{L:3,x0:.3,v0:0,V:5}, question:'题目给了带长。你该先找共速，还是先算离开带面的时刻？', task:'先假设一直滑动，分别求共速和到达右端的候选时间，比较哪个先发生。', answer:'共速候选时间是 5/2 = 2.50 s。到右端需走 2.70 m，用 Δx = at²/2 得约 1.64 s，因此离带时仍在滑动。'},
+  {name:'斜带共速', tag:'静摩擦做功', cfg:{L:9,V:2,theta:16,mk:.5,ms:.6}, question:'木块与上行斜带共速后，为什么静摩擦还在？木块与带面间还有热产生吗？', task:'跳到共速之后，观察 K、ΔU、Q 和 W驱 的斜率。', answer:'上坡为正。共速后带速恒定，fₛ = mg sin16° ≈ 5.51 N，沿斜面向上，在最大静摩擦范围内。K 保持不变，ΔU 继续增加，Q 保持不变，W驱 的增量等于 ΔU 的增量。'},
+  {name:'斜带共速失败', tag:'摩擦翻向', cfg:{L:9,x0:2,v0:6,V:2,theta:30,mk:.25,ms:.32}, question:'木块追到与斜带一样快时，静摩擦够不够？翻向发生在木块反向运动之前还是之后？', task:'对照 u、f、v 三条曲线，指出摩擦翻向和木块反向的先后。', answer:'约 0.56 s 瞬时共速。维持共速须 fₛ = 10 N，而 μₛN ≈ 5.54 N，故继续滑动。u 由正变负，f 从向下变为向上。此时木块仍向上运动，约 1.26 s 才停下并转为下滑。'},
+  {name:'变速带失去共速', tag:'进阶', cfg:{L:14,v0:2,V:2,mk:.25,ms:.35,ramp:true}, question:'原来贴着带走的物体，为什么可能在带加速的一瞬间就开始打滑？', task:'把带加速期间的 a带 从 5 降到 3 m/s²，比较摩擦、相对速度和热量。', answer:'原参数启动加速时需要 fₛ = 10 N，超过 7 N 上限，物块以 2.5 m/s² 加速并落后。带恢复匀速后，物块继续加速直到共速。改成 3 m/s² 后只需 6 N，物块始终可随带运动，Q 保持为 0。'}
+];
+function beltPhases(c){
+  if(!c.ramp) return [{t:0,end:HORIZON,b:c.V,B:0}];
+  return [
+    {t:0,end:c.start,b:c.V,B:0},
+    {t:c.start,end:c.start+c.span,b:c.V,B:c.B},
+    {t:c.start+c.span,end:HORIZON,b:c.V+c.B*c.span,B:0}
+  ];
+}
+function evolve(seg, dt, c){
+  const {a,B,f,stick} = seg;
+  const s = seg.s;
+  const dx = s.v*dt + a*dt*dt/2;
+  const db = s.b*dt + B*dt*dt/2;
+  return {x:s.x+dx, xb:s.xb+db, v:s.v+a*dt, b:s.b+B*dt,
+    sl:s.sl+(stick?0:Math.abs(dx-db)),
+    q:s.q+(stick?0:Math.abs(f)*Math.abs(dx-db)),
+    wf:s.wf+f*dx, wd:s.wd+f*db, jf:s.jf+f*dt};
+}
+function roots(a,b,c){
+  if(Math.abs(a)<EPS) return Math.abs(b)<EPS?[]:[-c/b];
+  const discriminant=b*b-4*a*c;
+  if(discriminant<0) return [];
+  const d=Math.sqrt(discriminant);
+  const q=-.5*(b+(b>=0?d:-d));
+  return Math.abs(q)<EPS?[-b/(2*a)]:[q/a,c/q];
+}
+function nextExit(s,a,L){
+  let time=Infinity, side=0;
+  for(const [x,sign] of [[0,-1],[L,1]]){
+    if(Math.abs(s.x-x)<EPS && (s.v*sign>EPS || (Math.abs(s.v)<EPS && a*sign>EPS))) return {time:0,side:sign};
+    for(const td of roots(a/2,s.v,s.x-x)){
+      if(td>EPS && td<time && (s.v+a*td)*sign>EPS){
+        time=td;
+        side=sign;
+      }
+    }
+  }
+  return {time,side};
+}
+function build(c){
+  const angle=c.theta*Math.PI/180;
+  const N=c.m*G*Math.cos(angle);
+  const gX=-G*Math.sin(angle);
+  const max=c.ms*N, kin=c.mk*N;
+  let t=0, exit=0, s={x:c.x0,xb:c.x0,v:c.v0,b:c.V,sl:0,q:0,wf:0,wd:0,jf:0};
+  const segments=[], events=[{t:0,label:'初始状态',type:'start'}];
+  let last=null;
+  let instant=null;
+  let needsDeparture=false;
+  for(const ph of beltPhases(c)){
+    while(t<ph.end-EPS){
+      s={...s,b:ph.b+ph.B*(t-ph.t)};
+      const u=s.v-s.b;
+      const req=c.m*(ph.B-gX);
+      const stick=Math.abs(u)<EPS && Math.abs(req)<=max+EPS;
+      const direction=Math.abs(u)>EPS?Math.sign(u):Math.sign(gX-ph.B);
+      const f=stick?req:-kin*direction;
+      const a=stick?ph.B:gX+f/c.m;
+      const sync=(!stick && Math.abs(u)>EPS && u*(a-ph.B)<-EPS)?-u/(a-ph.B):Infinity;
+      const edge=nextExit(s,a,c.L);
+      const dt=Math.min(ph.end-t,sync,edge.time);
+      const seg={t,end:t+dt,s,a,B:ph.B,f,stick};
+      instant=seg;
+      if(t>EPS && Math.abs(t-ph.t)<EPS) events.push({t,label:ph.B?'带开始变速':'带恢复匀速',type:'belt'});
+      if(last!==null){
+        if(stick && !last.stick) events.push({t,label:'共速并保持',type:'sync'});
+        if(!stick && last.stick) events.push({t,label:'静摩擦不足 · 开始滑动',type:'sync'});
+        if(!stick && !last.stick && needsDeparture) events.push({t,label:f*last.f<0?'瞬时共速 · 摩擦翻向':'瞬时共速 · 继续滑动',type:'sync'});
+      }
+      if(dt>0){
+        segments.push(seg);
+        const stopTime=Math.abs(a)>EPS?-s.v/a:Infinity;
+        if(stopTime>EPS && stopTime<=dt+EPS) events.push({t:Math.min(t+stopTime,t+dt),label:'木块速度为零',type:'stop'});
+      }
+      last=seg;
+      s=evolve(seg,dt,c);
+      t+=dt;
+      if(edge.time<=dt+EPS){
+        exit=edge.side;
+        break;
+      }
+      needsDeparture=sync<=dt+EPS;
+      if(needsDeparture) s.v=s.b;
+    }
+    if(exit) break;
+  }
+  if(!segments.length && instant) segments.push(instant);
+  events.push({t,label:exit===1?'右端离带':exit===-1?'左端离带':'10 s 观察结束',type:'end'});
+  return {segments,events,end:t,exit,N,gX,max,c};
+}
+function reading(model,seg,t){
+  const c=model.c;
+  const p=evolve(seg,clamp(t-seg.t,0,seg.end-seg.t),c);
+  const K=c.m*p.v*p.v/2, dK=K-c.m*c.v0*c.v0/2;
+  const dU=-c.m*model.gX*(p.x-c.x0);
+  return {...p,K,dK,dU,dE:dK+dU,u:p.v-p.b, momentum:c.m*p.v, j:c.m*(p.v-c.v0),
+    f:seg.f,F:c.m*seg.a,a:seg.a,B:seg.B,stick:seg.stick,wg:-dU, residual:p.wd-dK-dU-p.q};
+}
+function sample(model,t){
+  const seg=model.segments.find(s=>t<s.end-1e-10)??model.segments.at(-1);
+  return reading(model,seg,t);
+}
+
+const palette={teal:'#007b70',blue:'#2862a7',violet:'#7752b7',rose:'#c13354',amber:'#a85811',gray:'#617878',ink:'#132d34'};
+const fmt=(n,d=2)=>(Math.abs(n)<.5*10**-d?0:n).toFixed(d).replace('-', '−');
+function canvasContext(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*d) || canvas.height!==Math.round(h*d)){
+    canvas.width=Math.round(w*d);
+    canvas.height=Math.round(h*d);
+  }
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(d,0,0,d,0,0);
+  ctx.clearRect(0,0,w,h);
+  return {ctx,w,h};
+}
+function line(ctx,a,b,color,w=1,dash=[]){
+  ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+  ctx.setLineDash([]);
+}
+function shape(ctx,pts,color,edge){
+  ctx.beginPath();ctx.moveTo(...pts[0].slice(0,2));
+  for(const p of pts.slice(1)) ctx.lineTo(...p.slice(0,2));
+  ctx.closePath();ctx.fillStyle=color;ctx.fill();
+  if(edge){ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.stroke();}
+}
+function label(ctx,text,x,y,color=palette.ink,align='left',bold=false,size=12,outline=false){
+  ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.font=(bold?'700 ':'')+size+'px system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif';
+  if(outline){ctx.strokeStyle='#f7f9f2';ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeText(text,x,y);}
+  ctx.fillStyle=color;ctx.fillText(text,x,y);
+}
+function arrow(ctx,o,p,color,labelText){
+  const dx=p[0]-o[0],dy=p[1]-o[1],l=Math.hypot(dx,dy);
+  if(l<1) return;
+  const ux=dx/l,uy=dy/l;
+  line(ctx,o,p,color,2.5);
+  const n=Math.min(9,l*.55);
+  shape(ctx,[p,[p[0]-ux*n+uy*n*.47,p[1]-uy*n-ux*n*.47],[p[0]-ux*n-uy*n*.47,p[1]-uy*n+ux*n*.47]],color);
+  if(labelText) label(ctx,labelText,p[0]+ux*9,p[1]+uy*10,color,Math.abs(ux)<.37?'center':ux>0?'left':'right',true,12,true);
+}
+const viewAngles=[-.42,-.82,.45];
+function sceneDraw(canvas,model,r,mode,view,showForces){
+  const {ctx,w,h}=canvasContext(canvas);
+  if(!w||!h)return;
+  const {c,N}=model;
+  const bg=ctx.createLinearGradient(0,0,0,h);
+  bg.addColorStop(0,'#f2f8f1');bg.addColorStop(1,'#dcece7');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  const is3=mode==='three', yaw=is3?viewAngles[view]:0,pitch=is3?.47:0;
+  const angle=c.theta*Math.PI/180,co=Math.cos(angle),si=Math.sin(angle);
+  const length=9,half=1.05;
+  const scale=Math.max(1,Math.min((w-100)/10.8,(h-71)/(4.0+7*si)));
+  function raw(s,y,n){
+    const X=(s-length/2)*co-n*si,Z=(s-length/2)*si+n*co;
+    const side=Math.cos(yaw)*X+Math.sin(yaw)*y;
+    const depth=-Math.sin(yaw)*X+Math.cos(yaw)*y;
+    return [side,-Math.cos(pitch)*Z-Math.sin(pitch)*depth,Math.cos(pitch)*depth-Math.sin(pitch)*Z];
+  }
+  const p=(s,y,n)=>{const pt=raw(s,y,n);return [w*.5+scale*pt[0],h*.50+scale*pt[1],pt[2]];};
+  function polygon(pts,color,edge){shape(ctx,pts.map(v=>p(...v)),color,edge);}
+  function prism(s0,s1,y0,y1,n0,n1,colors){
+    const v=[[s0,y0,n0],[s1,y0,n0],[s1,y1,n0],[s0,y1,n0],[s0,y0,n1],[s1,y0,n1],[s1,y1,n1],[s0,y1,n1]].map(j=>p(...j));
+    const faces=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];
+    const sorted=faces.map((face,i)=>({pts:face.map(index=>v[index]),fill:colors[i]}));
+    for(const face of sorted) face.depth=face.pts.reduce((sum,q)=>sum+q[2],0)/4;
+    sorted.sort((a,b)=>b.depth-a.depth);
+    for(const face of sorted) shape(ctx,face.pts,face.fill,'#1a4b49');
+  }
+  const floor=-(length/2)*si-.72;
+  function floorPoint(s,y){return p(s,y,(floor-(s-length/2)*si)/co);}
+  if(is3){
+    for(let s=-1;s<=10;s++)line(ctx,floorPoint(s,-2),floorPoint(s,2),'#bfd5ce',1);
+    for(let y=-2;y<=2;y++)line(ctx,floorPoint(-1,y),floorPoint(10,y),'#bfd5ce',1);
+    for(const s of [.65,8.35]) for(const y of [half-.2,-half+.2]){
+      line(ctx,p(s,y,-.32),floorPoint(s,y),'#527774',5);
+    }
+    prism(0,length,-half,half,-.36,0,['#305c5a','#3d6b68','#315d5b','#386966','#638784']);
+  }else{
+    polygon([[0,0,0],[length,0,0],[length,0,-.55],[0,0,-.55]],'#305c5a','#1a4b49');
+    for(const s of [.24,length-.24]){
+      const z=p(s,0,-.275);
+      ctx.beginPath();ctx.arc(z[0],z[1],Math.max(2,scale*.20),0,Math.PI*2);ctx.fillStyle='#91aeaa';ctx.fill();
+    }
+    if(c.theta>0){
+      const o=p(0,0,-.6);
+      line(ctx,o,[o[0]+Math.min(65,w*.18),o[1]],'#78968d',1,[4,3]);
+      label(ctx,'θ '+c.theta+'°',o[0]+11,o[1]+13,'#456962','left',false,11);
+    }
+  }
+  const accumulated=(r.xb-c.x0)*length/c.L;
+  const wrapB=(d,period)=>((d%period)+period)%period;
+  for(let i=0;i<20;i++){
+    const z=wrapB(i*length/20+accumulated,length);
+    const ends=is3?[p(z,-half,.012),p(z,half,.012)]:[p(z,0,-.07),p(z,0,-.21)];
+    line(ctx,ends[0],ends[1],is3?'#8caba4':'#779b98',1.35);
+  }
+  const block=c.L>0?clamp(r.x/c.L,0,1)*length:0;
+  const bMark=r.xb*length/c.L;
+  if(bMark>=-EPS&&bMark<=length+EPS){
+    if(is3) line(ctx,p(bMark,-half,.03),p(bMark,half,.03),'#ffcf72',3);
+    else line(ctx,p(bMark,0,0),p(bMark,0,-.52),'#ffcf72',3);
+  }
+  if(is3)prism(block-.36,block+.36,-.48,.48,0,.68,['#bd833d','#cc9553','#be8643','#d59c58','#f7d992']);
+  else polygon([[block-.36,0,0],[block+.36,0,0],[block+.36,0,.68],[block-.36,0,.68]],'#f7d992','#8e5f31');
+  const o=p(block,0,.35);
+  if(showForces){
+    ctx.fillStyle='#193d38';ctx.beginPath();ctx.arc(o[0],o[1],2.6,0,Math.PI*2);ctx.fill();
+    const factor=Math.min(2.15,51/Math.max(scale,1))/(c.m*G);
+    arrow(ctx,o,p(block,0,.35+N*factor),palette.blue,'N');
+    arrow(ctx,o,p(block-c.m*G*si*factor,0,.35-c.m*G*co*factor),palette.rose,'mg');
+    if(Math.abs(r.f)>EPS) arrow(ctx,o,p(block+r.f*factor,0,.35),palette.teal,r.stick?'f 静':'f 滑');
+  }
+  const axis=[w-57,h-24];
+  const b=p(1,0,0),a=p(0,0,0);
+  const ax=b[0]-a[0],ay=b[1]-a[1],al=Math.hypot(ax,ay);
+  arrow(ctx,axis,[axis[0]+ax/al*26,axis[1]+ay/al*26],'#315e58','+x');
+  label(ctx,'N '+fmt(N)+' N',12,15,palette.blue,'left',true,11);
+  label(ctx,'mg '+fmt(c.m*G)+' N',12,30,palette.rose,'left',true,11);
+  label(ctx,(r.stick?'静摩擦 ':'滑动摩擦 ')+fmt(r.f)+' N',12,45,palette.teal,'left',true,11);
+  label(ctx,'带面 '+(r.b>EPS?'→':r.b<-EPS?'←':'·')+' '+fmt(r.b)+' m/s',12,h-30,'#285653','left',true,11);
+  label(ctx,'金线 = 同一起点的带面标记',12,h-15,'#455f57','left',false,10);
+}
+const colors=[palette.teal,palette.blue,palette.violet,palette.amber,palette.rose,palette.gray];
+const plots={
+  v:{title:'速度 v 和 v带',unit:'m/s',desc:'两线交点是瞬时共速。绿色实线的斜率是木块加速度。',keys:[['v','木块 v'],['b','带面 v带']]},
+  u:{title:'相对速度 u',unit:'m/s',desc:'u 的符号决定滑动摩擦方向。u 曲线与零线之间的总面积是相对路程。',keys:[['u','v − v带']]},
+  x:{title:'位置 x 与带面展开坐标',unit:'m',desc:'灰色虚线标出右端 L，x = 0 为左端。带面展开坐标从 x₀ 起计，可超过上带面的范围。',keys:[['x','木块 x'],['xb','带面标记']],edges:true},
+  a:{title:'加速度 a 和 a带',unit:'m/s²',desc:'共速保持期间，木块与带面加速度相等。',keys:[['a','木块 a'],['B','带面 a带']]},
+  f:{title:'摩擦力 f 与沿带合力',unit:'N',desc:'合力等于摩擦力减去重力沿带分量的大小。斜带上摩擦与合力可方向相反。',keys:[['f','摩擦力'],['F','合力']]},
+  p:{title:'木块动量 p',unit:'kg·m/s',desc:'p 过零时木块瞬时静止。斜率等于沿带合力。',keys:[['momentum','p = mv']]},
+  j:{title:'累计冲量 I',unit:'N·s',desc:'总冲量等于 p(t) − p(0)。在斜带上，两条曲线之差等于重力沿带分量的冲量。',keys:[['j','总冲量'],['jf','摩擦冲量']]},
+  K:{title:'木块动能 K',unit:'J',desc:'K 始终非负。木块经过零速并反向时，曲线先降后升。',keys:[['K','K = ½mv²']]},
+  e:{title:'动能、势能与机械能的变化',unit:'J',desc:'以初态为变化量的零点。机械能变化 ΔK + ΔU 等于摩擦对木块做的功。',keys:[['dK','ΔK'],['dU','ΔU'],['dE','ΔE机械']]},
+  work:{title:'附加驱动功、摩擦功、重力功与生热',unit:'J',desc:'任意时刻 W驱 − W摩 = Q。Q 的斜率是生热功率，累计热量不会减少。',keys:[['wd','W驱'],['wf','W摩'],['wg','W重'],['q','Q']]},
+  sl:{title:'累计相对路程',unit:'m',desc:'斜率等于 |u|；木块与带保持共速时，曲线变平。',keys:[['sl','s相对']]},
+};
+const groups=[
+  ['速度与相对运动',['v','u']],
+  ['位置与受力',['x','a','f']],
+  ['动量与冲量',['p','j','K']],
+  ['能量与生热',['K','e','work','sl']],
+  ['全部图像',Object.keys(plots)]
+];
+function makeTraces(model){
+  return model.segments.flatMap(seg=>{
+    const intervals=Math.max(1,Math.ceil((seg.end-seg.t)*20));
+    return Array.from({length:intervals+1},(_,i)=>{
+      const t=seg.t+(seg.end-seg.t)*i/intervals;
+      return {t,...reading(model,seg,t)};
+    });
+  });
+}
+function chartDraw(canvas,plot,model,points,r,t,staticLayer){
+  const {ctx,w,h}=canvasContext(canvas);
+  if(!w||!h)return staticLayer;
+  const c=model.c,left=42,right=w-12,top=8,bottom=h-23;
+  const end=Math.max(model.end,.01);
+  const x=T=>left+(right-left)*T/end;
+  const signature=[w,h,canvas.width,canvas.height].join('/');
+  let layer=staticLayer;
+  if(!layer || layer.signature!==signature){
+    const values=points.flatMap(d=>plot.keys.map(([k])=>d[k]));
+    let min=Math.min(0,...values),max=Math.max(0,...values,plot.edges?c.L:0);
+    const span=max-min;
+    if(span<EPS){min=-1;max=1;}else{min-=span*.08;max+=span*.08;}
+    const y=n=>bottom-(bottom-top)*(n-min)/(max-min);
+    const buffer=document.createElement('canvas');
+    buffer.width=canvas.width;buffer.height=canvas.height;
+    const plotCtx=buffer.getContext('2d');
+    plotCtx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    for(const seg of model.segments){
+      if(!seg.stick)continue;
+      plotCtx.fillStyle='#e8f5ed';plotCtx.fillRect(x(seg.t),top,x(seg.end)-x(seg.t),bottom-top);
+    }
+    const ticks=[min+(max-min)*.08,max-(max-min)*.08].filter(v=>Math.abs(v)>.12*(max-min));
+    for(const val of [0,...ticks]){
+      line(plotCtx,[left,y(val)],[right,y(val)],Math.abs(val)<EPS?'#9db5b0':'#e2ebe6');
+      label(plotCtx,fmt(val,Math.abs(val)>=10?0:1),left-5,y(val),'#53716b','right',false,9);
+    }
+    for(let i=0;i<=4;i++){
+      const tt=end*i/4,xx=x(tt);
+      line(plotCtx,[xx,top],[xx,bottom],'#e2ebe6');
+      label(plotCtx,fmt(tt,end<.1?3:end<2?2:1),xx,bottom+11,'#4b6964','center',false,9);
+    }
+    label(plotCtx,'s',w-2,bottom+11,'#53716b','right',false,9);
+    for(const e of model.events) if(e.type!=='start' && e.type!=='end'){
+      line(plotCtx,[x(e.t),top],[x(e.t),bottom],e.type==='sync'?'#7fb2a1':e.type==='belt'?'#bd985a':'#a196ba',1,[3,3]);
+    }
+    if(plot.edges)line(plotCtx,[left,y(c.L)],[right,y(c.L)],'#87948b',1,[4,3]);
+    plot.keys.forEach(([k],i)=>{
+      plotCtx.strokeStyle=colors[i];plotCtx.lineWidth=i===0?2.2:1.7;
+      plotCtx.setLineDash(i===0?[]:i===1?[6,3]:i===2?[2,3]:[8,3,2,3]);
+      plotCtx.beginPath();
+      points.forEach((d,j)=>{if(j)plotCtx.lineTo(x(d.t),y(d[k]));else plotCtx.moveTo(x(d.t),y(d[k]));});
+      plotCtx.stroke();plotCtx.setLineDash([]);
+    });
+    layer={signature,buffer,y};
+  }
+  ctx.drawImage(layer.buffer,0,0,w,h);
+  const cx=x(t);
+  line(ctx,[cx,top],[cx,bottom],'#153c3a',1.25);
+  plot.keys.forEach(([key],i)=>{
+    ctx.beginPath();ctx.arc(cx,layer.y(r[key]),3.15,0,Math.PI*2);
+    ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();
+  });
+  return layer;
+}
+
+const $=id=>document.getElementById(id);
+const scene=$('scene'), timeline=$('timeline'), play=$('play'), speed=$('speed');
+const paramDefs=[
+  ['m','质量 m','kg',.5,5,.1],['L','带长 L','m',2,18,.1],['x0','初始位置 x₀','m',0,18,.1],
+  ['v0','木块初速 v₀','m/s',-8,8,.1],['V','初始带速','m/s',-7,7,.1],['theta','带面倾角 θ','°',0,40,1],
+  ['mk','动摩擦系数 μₖ','',0,.9,.01],['ms','静摩擦系数 μₛ','',0,1.2,.01],
+  ['B','变速段带加速度','m/s²',-8,8,.1],['start','带开始变速','s',.2,4,.1],['span','变速持续时间','s',.2,2,.1]
+];
+const metricDefs=[['momentum','动量 p','kg·m/s'],['j','总冲量 I','N·s'],['K','动能 K','J'],['q','累计生热 Q','J']];
+let caseIndex=0, groupIndex=0, cfg, model, traces, activeCharts=[];
+let mode='three', view=0, showForces=true, time=0, playing=false, frame=0, lastTime=0;
+function makeCases(){
+  $('cases').innerHTML=cases.map((it,i)=>'<button type="button" data-case="'+i+'" aria-pressed="false"><span>'+it.tag+'</span><strong>'+it.name+'</strong></button>').join('');
+  $('practice-list').innerHTML=cases.map((it,i)=>'<article class="card"><h3>'+it.name+'</h3><p>'+it.task+'</p><details><summary>查看推导与答案</summary><p>'+it.answer+'</p></details><button class="event" data-try="'+i+'">去实验中验证 ↑</button></article>').join('');
+  $('cases').addEventListener('click',e=>{
+    const b=e.target.closest('[data-case]');
+    if(b)loadCase(Number(b.dataset.case));
+  });
+  $('practice-list').addEventListener('click',e=>{
+    const b=e.target.closest('[data-try]');
+    if(!b)return;
+    loadCase(Number(b.dataset.try));$('lab').scrollIntoView({block:'start'});
+  });
+  document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{
+    $('quiz-feedback').textContent=b.dataset.answer==='b'?'正确。静摩擦向上抵消重力沿带分量。木块对地匀速，K 不变。无相对滑动，Q 不变。':'再看两个条件：沿带合力为零，因为木块匀速；相对速度为零，因为木块和带保持共速。';
+  }));
+}
+function makeControls(){
+  $('param-grid').innerHTML=paramDefs.map(([key,name,unit,min,max,step])=>'<div class="param" id="field-'+key+'"><label for="param-'+key+'">'+name+' <output id="paramValue-'+key+'"></output></label><input type="range" id="param-'+key+'" min="'+min+'" max="'+max+'" step="'+step+'"></div>').join('')+'<div class="param check"><input type="checkbox" id="param-ramp"><label for="param-ramp">启用带速变化</label></div>';
+  for(const [key] of paramDefs){
+    $('param-'+key).addEventListener('input',e=>{
+      cfg[key]=Number(e.target.value);
+      if(key==='mk') cfg.ms=Math.max(cfg.ms,cfg.mk);
+      if(key==='ms') cfg.mk=Math.min(cfg.mk,cfg.ms);
+      cfg.x0=clamp(cfg.x0,0,cfg.L);
+      refreshControls();refreshModel();
+    });
+  }
+  $('param-ramp').addEventListener('change',e=>{cfg.ramp=e.target.checked;refreshControls();refreshModel();});
+  $('preset').addEventListener('click',()=>loadCase(caseIndex,false));
+  $('live').innerHTML=metricDefs.map(([key,name])=>'<div class="metric"><span>'+name+'</span><output id="live-'+key+'"></output></div>').join('');
+  $('tabs').innerHTML=groups.map(([name],i)=>'<button type="button" data-tab="'+i+'" aria-pressed="false">'+name+'</button>').join('');
+  $('tabs').addEventListener('click',e=>{
+    const b=e.target.closest('[data-tab]');
+    if(b){groupIndex=Number(b.dataset.tab);refreshCharts();render();}
+  });
+}
+function refreshControls(){
+  $('param-x0').max=cfg.L;
+  for(const [key,,unit] of paramDefs){
+    $('param-'+key).value=cfg[key];
+    $('paramValue-'+key).textContent=Number(cfg[key].toFixed(2))+(unit?' '+unit:'');
+  }
+  for(const key of ['B','start','span']) $('field-'+key).hidden=!cfg.ramp;
+  $('param-ramp').checked=cfg.ramp;
+}
+function loadCase(index,changeGroup=true){
+  caseIndex=index;
+  cfg={...base,...cases[index].cfg};
+  $('question').textContent=cases[index].question;
+  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.case)===index));
+  if(changeGroup)groupIndex=index===4?3:0;
+  refreshControls();
+  refreshModel();refreshCharts();render();
+}
+function refreshModel(){
+  stop();
+  time=0;
+  model=build(cfg);
+  traces=makeTraces(model);
+  for(const chart of activeCharts) chart.layer=null;
+  $('events').innerHTML=model.events.map(e=>'<button type="button" class="event" data-type="'+e.type+'" data-time="'+e.t+'">'+fmt(e.t)+' s · '+e.label+'</button>').join('');
+  render();
+}
+function refreshCharts(){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.tab)===groupIndex));
+  $('charts').innerHTML=groups[groupIndex][1].map(key=>{
+    const plot=plots[key];
+    return '<div class="chart-item"><h3>'+plot.title+' <small>'+plot.unit+'</small></h3><div class="legend">'+plot.keys.map(([k,name],i)=>'<b style="color:'+colors[i]+'"><i></i>'+name+' <span id="legend-'+key+'-'+k+'"></span></b>').join('')+'</div><canvas id="chart-'+key+'" tabindex="0" role="img" aria-label="'+plot.title+'随时间的图像，点击定位时刻，方向键逐步移动"></canvas><p>'+plot.desc+'</p></div>';
+  }).join('');
+  activeCharts=groups[groupIndex][1].map(key=>{
+    const canvas=$('chart-'+key);
+    function seek(event){
+      const b=canvas.getBoundingClientRect();
+      jump((event.clientX-b.left-42)/(b.width-54)*Math.max(model.end,.01));
+    }
+    canvas.addEventListener('pointerdown',event=>{if(event.isPrimary && event.button===0)seek(event);});
+    canvas.addEventListener('pointermove',event=>{if(event.pointerType==='mouse' && event.buttons===1)seek(event);});
+    canvas.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();jump(time+(e.key==='ArrowRight'?.05:-.05));
+      }
+    });
+    return {canvas,key,layer:null,readouts:plots[key].keys.map(([k])=>[k,$('legend-'+key+'-'+k)])};
+  });
+}
+function render(){
+  if(!model)return;
+  const r=sample(model,time);
+  const atEnd=Math.abs(time-model.end)<1e-7;
+  $('mode').textContent=(atEnd&&model.exit?'离带前一刻 · ':'')+(r.stick?(Math.abs(r.f)<EPS?'保持共速 · 摩擦为零':'保持共速 · 静摩擦'):(r.f>EPS?'相对滑动 · 摩擦向右':r.f<-EPS?'相对滑动 · 摩擦向左':'相对滑动 · 摩擦为零'));
+  $('criteria').textContent='v '+fmt(r.v)+'  ·  u '+fmt(r.u)+' m/s';
+  timeline.value=model.end?1000*time/model.end:0;
+  timeline.disabled=model.end===0;
+  timeline.setAttribute('aria-valuetext',fmt(time)+' 秒');
+  $('time').textContent=fmt(time)+' / '+fmt(model.end)+' s';
+  for(const [key,,unit] of metricDefs) $('live-'+key).textContent=fmt(r[key])+' '+unit;
+  sceneDraw(scene,model,r,mode,view,showForces);
+  for(const chart of activeCharts){
+    for(const [key,node] of chart.readouts)node.textContent=fmt(r[key]);
+    chart.layer=chartDraw(chart.canvas,plots[chart.key],model,traces,r,time,chart.layer);
+  }
+}
+function stop(){
+  playing=false;
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;lastTime=0;
+  play.textContent='▶ 播放';play.setAttribute('aria-pressed','false');
+}
+function jump(to){
+  stop();
+  time=clamp(to,0,model.end);
+  render();
+}
+function tick(now){
+  if(!playing)return;
+  if(lastTime)time=Math.min(model.end,time+Math.min((now-lastTime)/1000,.1)*Number(speed.value));
+  lastTime=now;
+  try{
+    render();
+  }catch(error){
+    stop();
+    $('play-error').hidden=false;
+    $('play-error').textContent='动画绘制中断。请重新载入页面，或使用时间轴逐步查看。';
+    console.error(error);
+    return;
+  }
+  if(time>=model.end)stop();else frame=requestAnimationFrame(tick);
+}
+play.addEventListener('click',()=>{
+  if(playing){stop();return;}
+  if(model.end<=0)return;
+  if(time>=model.end)time=0;
+  $('play-error').hidden=true;
+  playing=true;play.textContent='Ⅱ 暂停';play.setAttribute('aria-pressed','true');
+  frame=requestAnimationFrame(tick);
+});
+timeline.addEventListener('input',()=>jump(Number(timeline.value)*model.end/1000));
+$('reset').addEventListener('click',()=>jump(0));
+$('step').addEventListener('click',()=>jump(time+.05));
+$('events').addEventListener('click',e=>{const b=e.target.closest('[data-time]');if(b)jump(Number(b.dataset.time));});
+function viewMode(next){
+  mode=next;
+  for(const id of ['three','side'])$(id).setAttribute('aria-pressed',mode===id);
+  $('rotate').hidden=mode==='side';
+  render();
+}
+$('three').addEventListener('click',()=>viewMode('three'));
+$('side').addEventListener('click',()=>viewMode('side'));
+$('rotate').addEventListener('click',()=>{view=(view+1)%viewAngles.length;render();});
+$('force').addEventListener('click',e=>{showForces=!showForces;e.currentTarget.setAttribute('aria-pressed',showForces);render();});
+window.addEventListener('resize',render);
+makeCases();makeControls();loadCase(0);
+
+</script>
+</body></html>
